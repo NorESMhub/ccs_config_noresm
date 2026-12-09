@@ -139,8 +139,8 @@ echo $(date) >> $archivedata/archive.log.$lid
 # Skip top-level build and run folders under the case folder (present when
 # NorESM is checked out in an HPC work area); these must never be archived.
 rsync -avh \
-  --exclude='/bld/' \
-  --exclude='/run/' \
+  --exclude="/${casename}/bld/" \
+  --exclude="/${casename}/run/" \
   $caseroot $archivedata >> $archivedata/case.log.$lid
 echo $(date) >> $archivedata/archive.log.$lid
 
