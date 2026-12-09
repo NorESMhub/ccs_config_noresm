@@ -136,7 +136,12 @@ echo $(date) > $archivedata/archive.log.$lid
 # system's stderr file.
 convert_loop >> $archivedata/archive.log.$lid 2>&1
 echo $(date) >> $archivedata/archive.log.$lid
-rsync -avh $caseroot $archivedata >> $archivedata/case.log.$lid
+# Skip top-level build and run folders under the case folder (present when
+# NorESM is checked out in an HPC work area); these must never be archived.
+rsync -avh \
+  --exclude="/${casename}/bld/" \
+  --exclude="/${casename}/run/" \
+  $caseroot $archivedata >> $archivedata/case.log.$lid
 echo $(date) >> $archivedata/archive.log.$lid
 
 unset SLURM_MEM_PER_NODE
