@@ -142,7 +142,6 @@ rsync -avh \
   --exclude='/bld/' \
   --exclude='/run/' \
   $caseroot $archivedata >> $archivedata/case.log.$lid
-rsync -avh $caseroot $archivedata >> $archivedata/case.log.$lid
 echo $(date) >> $archivedata/archive.log.$lid
 
 unset SLURM_MEM_PER_NODE
